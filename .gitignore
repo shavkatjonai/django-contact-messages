@@ -12,3 +12,5 @@ get-pip.py
 *-preview.png
 server*.log
 server.pid
+.gh-portable/
+gh-portable.zip

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Xabar yuborish{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Biz bilan bog‘laning</span>
+      <h1>Savolingiz bormi?<br>Bizga yozing.</h1>
+      <p>Ma’lumotlaringizni qoldiring. Xabaringiz xavfsiz saqlanadi va murojaatingiz bilan tanishib chiqamiz.</p>
+      <div class="contact-points">
+        <div><b>01</b><span>Formani to‘ldiring</span></div>
+        <div><b>02</b><span>Xabaringizni jo‘nating</span></div>
+        <div><b>03</b><span>Natijani ko‘ring</span></div>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-head"><span>Yangi murojaat</span><h2>Xabar yuborish</h2></div>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-row">
+          <div class="field"><label for="{{ form.first_name.id_for_label }}">Ism</label>{{ form.first_name }}{{ form.first_name.errors }}</div>
+          <div class="field"><label for="{{ form.last_name.id_for_label }}">Familiya</label>{{ form.last_name }}{{ form.last_name.errors }}</div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="{{ form.phone.id_for_label }}">Telefon raqam</label>{{ form.phone }}{{ form.phone.errors }}</div>
+          <div class="field"><label for="{{ form.email.id_for_label }}">Email manzil</label>{{ form.email }}{{ form.email.errors }}</div>
+        </div>
+        <div class="field"><label for="{{ form.message.id_for_label }}">Yuborilgan xabar</label>{{ form.message }}{{ form.message.errors }}</div>
+        <button type="submit">Jo‘natish <span>→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

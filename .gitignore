@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+db.sqlite3
+.venv/
+.idea/
+.vscode/
+.DS_Store
+.python-portable/
+python-portable.zip
+get-pip.py
+.chrome-*/
+*-preview.png
+server*.log
+server.pid

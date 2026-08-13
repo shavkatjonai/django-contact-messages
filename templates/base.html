@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Xabarlarni saqlash va ko‘rsatish tizimi">
+  <title>{% block title %}Aloqa markazi{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="{% url 'contact_form' %}"><span>A</span>Aloqa markazi</a>
+      <nav>
+        <a href="{% url 'contact_form' %}">Xabar yuborish</a>
+        <a href="{% url 'xabarlar' %}">Xabarlar</a>
+      </nav>
+    </div>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer><div class="container">Django yordamida yaratilgan aloqa tizimi</div></footer>
+</body>
+</html>

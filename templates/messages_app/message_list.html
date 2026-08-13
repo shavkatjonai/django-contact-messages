@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Xabarlar{% endblock %}
+
+{% block content %}
+<section class="messages-page">
+  <div class="container">
+    <div class="page-head">
+      <div><span class="eyebrow">Murojaatlar ro‘yxati</span><h1>Yuborilgan xabarlar</h1><p>Foydalanuvchilardan kelgan barcha xabarlar</p></div>
+      <div class="message-count"><b>{{ contact_messages|length }}</b><span>jami xabar</span></div>
+    </div>
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>№</th><th>Ism</th><th>Familiya</th><th>Telefon raqam</th><th>Email</th><th>Yuborilgan xabar</th></tr></thead>
+          <tbody>
+            {% for item in contact_messages %}
+            <tr><td><span class="number">{{ forloop.counter }}</span></td><td><strong>{{ item.first_name }}</strong></td><td>{{ item.last_name }}</td><td><a href="tel:{{ item.phone }}">{{ item.phone }}</a></td><td><a href="mailto:{{ item.email }}">{{ item.email }}</a></td><td class="message-cell">{{ item.message }}</td></tr>
+            {% empty %}
+            <tr><td colspan="6" class="empty"><span>✉</span><h3>Hozircha xabarlar yo‘q</h3><p>Birinchi xabarni yuborish uchun formaga o‘ting.</p><a href="{% url 'contact_form' %}">Xabar yuborish</a></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <a class="back-link" href="{% url 'contact_form' %}">← Yangi xabar yuborish</a>
+  </div>
+</section>
+{% endblock %}
